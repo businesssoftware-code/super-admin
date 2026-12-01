@@ -144,12 +144,14 @@ const TraineeEvaluation: React.FC<TypeOfTraineeEvaluationProps> = ({
         <table className="w-full text-sm">
           <thead className="bg-info text-accent">
             <tr>
-              <th className="border-b px-4 py-3 text-left">Trainee Name</th>
-                            <th className="border-b px-4 py-3 text-left">Base Location</th>
               <th className="border-b px-4 py-3 text-left">ID</th>
+              <th className="border-b px-4 py-3 text-left">Trainee Name</th>
+              <th className="border-b px-4 py-3 text-left">Training Certification</th>
+                            <th className="border-b px-4 py-3 text-left">Base Location</th>
+              
 
               <th className="border-b px-4 py-3 text-left">Batch Name</th>
-              <th className="border-b px-4 py-3 text-left">Training Level</th>
+              <th className="border-b px-4 py-3 text-left">Current Training Level</th>
               <th className="border-b px-4 py-3 text-left">Action</th>
             </tr>
           </thead>
@@ -164,9 +166,11 @@ const TraineeEvaluation: React.FC<TypeOfTraineeEvaluationProps> = ({
             ) : (
               data?.map((trainee) => (
                   <tr key={trainee.id} className="hover:bg-gray-50 transition">
-                    <td className="px-4 py-3 border-b">{trainee?.name}</td>
-                                        <td className="px-4 py-3 border-b">{trainee?.baseLocation?.name ?? ""}</td>
                     <td className="px-4 py-3 border-b">{trainee?.empId}</td>
+                    <td className="px-4 py-3 border-b">{trainee?.name}</td>
+                    <td className="px-4 py-3 border-b">{trainee?.trainingCertification ?? ""}</td>
+                                        <td className="px-4 py-3 border-b">{trainee?.baseLocation?.name ?? ""}</td>
+                    
 
                     <td className="px-4 py-3 border-b">
                       {trainee?.batch?.name || "N/A"}
