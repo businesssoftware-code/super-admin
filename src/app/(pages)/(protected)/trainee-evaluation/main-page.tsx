@@ -162,9 +162,7 @@ const TraineeEvaluation: React.FC<TypeOfTraineeEvaluationProps> = ({
                 </td>
               </tr>
             ) : (
-              data
-                ?.filter((t) => t.trainingLevel === activeTab)
-                ?.map((trainee) => (
+              data?.map((trainee) => (
                   <tr key={trainee.id} className="hover:bg-gray-50 transition">
                     <td className="px-4 py-3 border-b">{trainee?.name}</td>
                                         <td className="px-4 py-3 border-b">{trainee?.baseLocation?.name ?? ""}</td>
